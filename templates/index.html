@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>이모지 기반 마약 은어 탐지 시스템</title>
+    <style>
+        body { font-family: sans-serif; margin: 40px; }
+        textarea { width: 400px; height: 100px; }
+        .result { margin-top: 20px; padding: 15px; border: 1px solid #ccc; }
+    </style>
+</head>
+<body>
+    <h1>🕵️ 이모지 기반 마약 은어 탐지</h1>
+    <form method="POST">
+        <textarea name="text" placeholder="채팅 내용을 입력하세요..."></textarea><br><br>
+        <button type="submit">탐지하기</button>
+    </form>
+
+    {% if result %}
+    <div class="result">
+        <p><strong>입력:</strong> {{ result.input }}</p>
+        <p><strong>탐지된 이모지:</strong> 
+            {% if result.detected %}
+                {% for e, meaning in result.detected %}
+                    {{ e }} ({{ meaning }}) 
+                {% endfor %}
+            {% else %}
+                없음
+            {% endif %}
+        </p>
+        <p><strong>위험 점수:</strong> {{ result.score }}</p>
+        <p><strong>판정:</strong> {{ result.status }}</p>
+    </div>
+    {% endif %}
+</body>
+</html>
